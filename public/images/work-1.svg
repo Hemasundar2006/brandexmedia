@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="w1bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2EDE4"/>
+      <stop offset="100%" stop-color="#DDD5C7"/>
+    </linearGradient>
+    <linearGradient id="limestone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E7E0D4"/>
+      <stop offset="100%" stop-color="#C9BFA9"/>
+    </linearGradient>
+    <filter id="w1shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="900" fill="url(#w1bg)"/>
+  <!-- Architectural Limestone Plinths -->
+  <rect x="180" y="540" width="840" height="220" rx="4" fill="url(#limestone)"/>
+  <rect x="310" y="450" width="580" height="110" rx="4" fill="#EFEAE0"/>
+  <ellipse cx="600" cy="455" rx="220" ry="26" fill="#4A4235" opacity="0.22" filter="url(#w1shadow)"/>
+  <!-- Minimalist Sneaker Form -->
+  <path d="M350 420 C350 370, 410 340, 470 330 L560 250 L620 270 C645 315, 705 340, 825 355 C865 360, 875 395, 860 425 L350 425 Z" fill="#FAF8F3" stroke="#D6CFC2" stroke-width="2"/>
+  <path d="M342 425 L868 425 C872 448, 855 456, 830 456 L365 456 C345 456, 338 442, 342 425 Z" fill="#1C1917"/>
+  <!-- Olive Suede Accent -->
+  <path d="M475 330 L560 250 L608 266 C590 315, 535 345, 475 330 Z" fill="#5F6F52"/>
+  <circle cx="620" cy="375" r="24" fill="#E04F26" opacity="0.85"/>
+</svg>
