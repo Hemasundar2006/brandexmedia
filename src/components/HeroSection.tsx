@@ -243,7 +243,7 @@ export function HeroSection({
               Great brands should feel unforgettable.
             </p>
             <p className="text-sm leading-relaxed text-white/80 max-w-md">
-              Creative Agency, Event Marketing &amp; Production Studio based in
+              Creative Agency, Event Management &amp; Production Studio based in
               Visakhapatnam &amp; serving IND &amp; USA.
             </p>
             <div className="pt-1 flex flex-wrap items-center justify-center sm:justify-start gap-3">

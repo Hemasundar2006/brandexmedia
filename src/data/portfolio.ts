@@ -40,7 +40,7 @@ export interface Founder {
 
 export const SERVICE_PILLARS = [
   "Digital Marketing",
-  "Event Marketing",
+  "Event Management",
   "Production Studio",
 ];
 
@@ -63,10 +63,10 @@ export const CORE_PILLARS: CorePillar[] = [
   {
     index: "02",
     tag: "Live & Launches",
-    title: "Event Marketing",
+    title: "Event Management",
     description:
       "End-to-end brand launches, creator summits, stage production, and live event coverage.",
-    serviceId: "Event Marketing",
+    serviceId: "Event Management",
   },
   {
     index: "03",
@@ -96,7 +96,7 @@ export const MORE_CAPABILITIES: CapabilityItem[] = [
 
 export const INQUIRY_SERVICES = [
   "Digital Marketing",
-  "Event Marketing",
+  "Event Management",
   "Production Studio",
   "Content Creation",
   "Social Media Marketing",
@@ -197,6 +197,7 @@ export const FOUNDERS: Founder[] = [
     name: "Mahesh Arjilli",
     role: "Founder & Director",
     specialty: "Cinematography & Creative Direction",
+    image: "/images/mahesh-arjilli.jpg",
     bio: "Cinematic filmmaker translating complex concepts into memorable, authentic visual narratives. Mahesh oversees studio and on-location production, leading camera choreography, high-fashion model shoots, lighting design, and post-production color grading.",
   },
 ];

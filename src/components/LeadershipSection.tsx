@@ -65,7 +65,7 @@ export function LeadershipSection() {
                         alt={founder.name}
                         fill
                         sizes="(max-width: 640px) 100vw, 220px"
-                        className="object-cover object-[50%_15%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                        className="object-cover object-[50%_22%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                       />
                     ) : (
                       <div className="flex h-full min-h-[240px] w-full items-center justify-center bg-gradient-to-br from-[#C4E86D]/20 via-[#0B100C] to-[#050705] text-4xl font-bold tracking-wider text-[#C4E86D]">

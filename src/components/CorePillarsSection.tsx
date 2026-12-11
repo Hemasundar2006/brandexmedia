@@ -12,7 +12,7 @@ interface CorePillarsSectionProps {
 
 const PILLAR_VIDEOS = [
   "/videos/digital-marketing.mp4",
-  "/videos/event-promotions.mp4",
+  "/videos/event-management.mp4",
   "/videos/production-studio.mp4",
 ];
 
