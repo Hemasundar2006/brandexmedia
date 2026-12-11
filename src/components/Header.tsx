@@ -6,6 +6,7 @@ import { ArrowRight, Menu, X } from "lucide-react";
 
 interface HeaderProps {
   onBookDemo: () => void;
+  onServicesClick?: () => void;
 }
 
 const NAV_LINKS = [
@@ -15,7 +16,7 @@ const NAV_LINKS = [
   { label: "About", href: "#about" },
 ];
 
-export function Header({ onBookDemo }: HeaderProps) {
+export function Header({ onBookDemo, onServicesClick }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -59,6 +60,7 @@ export function Header({ onBookDemo }: HeaderProps) {
               <a
                 key={link.href}
                 href={link.href}
+                onClick={link.href === "#service" ? onServicesClick : undefined}
                 className="text-xs font-medium tracking-wide text-white/85 hover:text-white transition-colors"
               >
                 {link.label}
@@ -102,7 +104,10 @@ export function Header({ onBookDemo }: HeaderProps) {
               <a
                 key={link.href}
                 href={link.href}
-                onClick={() => setMobileOpen(false)}
+                onClick={() => {
+                  setMobileOpen(false);
+                  if (link.href === "#service") onServicesClick?.();
+                }}
                 className="rounded-lg px-2.5 py-2 text-sm font-medium text-white/85 hover:bg-white/5 hover:text-[#C4E86D] transition-colors"
               >
                 {link.label}

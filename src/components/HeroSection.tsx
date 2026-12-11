@@ -1,12 +1,29 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { animate, motion, useInView, useReducedMotion } from "framer-motion";
+import dynamic from "next/dynamic";
+import {
+  animate,
+  motion,
+  useInView,
+  useMotionTemplate,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { HERO_METRICS, SERVICE_PILLARS } from "@/data/portfolio";
 
+const Hero3DCanvas = dynamic(
+  () => import("./Hero3DCanvas").then((mod) => mod.Hero3DCanvas),
+  { ssr: false }
+);
+
 interface HeroSectionProps {
   onBookDemo: () => void;
+  onExploreServices: () => void;
 }
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -48,18 +65,72 @@ function CountUpNumber({ value }: { value: string }) {
   return <span ref={ref}>0</span>;
 }
 
-export function HeroSection({ onBookDemo }: HeroSectionProps) {
+export function HeroSection({
+  onBookDemo,
+  onExploreServices,
+}: HeroSectionProps) {
   const prefersReduced = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const mouseX = useMotionValue(50);
+  const mouseY = useMotionValue(35);
+  const smoothX = useSpring(mouseX, { stiffness: 120, damping: 24 });
+  const smoothY = useSpring(mouseY, { stiffness: 120, damping: 24 });
+  const cursorSpotlight = useMotionTemplate`radial-gradient(520px circle at ${smoothX}% ${smoothY}%, rgba(196, 232, 109, 0.22), rgba(27, 122, 77, 0.12) 40%, transparent 72%)`;
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const heroRotateX = useTransform(scrollYProgress, [0, 1], [0, 10]);
+  const heroScale = useTransform(scrollYProgress, [0, 1], [1, 0.94]);
+  const heroY = useTransform(scrollYProgress, [0, 1], [0, 48]);
+
+  const updateSpotlight = (clientX: number, clientY: number, el: HTMLElement) => {
+    const rect = el.getBoundingClientRect();
+    const xPct = ((clientX - rect.left) / rect.width) * 100;
+    const yPct = ((clientY - rect.top) / rect.height) * 100;
+    mouseX.set(xPct);
+    mouseY.set(yPct);
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    updateSpotlight(e.clientX, e.clientY, e.currentTarget);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent<HTMLElement>) => {
+    if (e.touches[0]) {
+      updateSpotlight(
+        e.touches[0].clientX,
+        e.touches[0].clientY,
+        e.currentTarget
+      );
+    }
+  };
 
   return (
     <section
+      ref={sectionRef}
       id="top"
+      onMouseMove={handleMouseMove}
+      onTouchStart={handleTouchMove}
+      onTouchMove={handleTouchMove}
       className="relative z-20 rounded-b-[2.25rem] sm:rounded-b-[3.5rem] overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
       style={{
         background:
           "radial-gradient(110% 95% at 15% 15%, #1B7A4D 0%, #0F5132 38%, #072315 72%, #050705 100%)",
+        perspective: "1200px",
       }}
     >
+      {/* Live Cursor/Touch Spotlight */}
+      {!prefersReduced && (
+        <motion.div
+          aria-hidden="true"
+          style={{ background: cursorSpotlight }}
+          className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-300"
+        />
+      )}
+
       {/* Animated Ambient Emerald & Lime Studio Orbs */}
       <motion.div
         aria-hidden="true"
@@ -99,32 +170,28 @@ export function HeroSection({ onBookDemo }: HeroSectionProps) {
         className="pointer-events-none bottom-0 right-[-10%] absolute h-64 w-64 sm:h-[380px] sm:w-[380px] rounded-full bg-[#C4E86D]/18 blur-[100px]"
       />
 
-      {/* Subtle Diagonal Studio Light Sweep */}
-      <motion.div
-        aria-hidden="true"
-        animate={
-          prefersReduced
-            ? undefined
-            : {
-                opacity: [0.15, 0.35, 0.15],
-                x: ["-15%", "15%", "-15%"],
-              }
-        }
-        transition={{
-          duration: 9,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,transparent_25%,rgba(196,232,109,0.12)_50%,transparent_75%)]"
-      />
-
       {/* Fine Radial-Masked Studio Grid */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-20 [background-image:linear-gradient(to_right,rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_80%)]"
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-6 pt-28 pb-12 sm:pt-36 sm:pb-16">
+      {/* 3D Dot Wave Field Canvas */}
+      {!prefersReduced && <Hero3DCanvas />}
+
+      <motion.div
+        style={
+          prefersReduced
+            ? undefined
+            : {
+                rotateX: heroRotateX,
+                scale: heroScale,
+                y: heroY,
+                transformStyle: "preserve-3d",
+              }
+        }
+        className="relative z-10 mx-auto max-w-6xl px-5 sm:px-6 pt-28 pb-12 sm:pt-36 sm:pb-16"
+      >
         {/* Service Pillar Tag Row */}
         <motion.div
           initial={prefersReduced ? undefined : { opacity: 0, y: 14 }}
@@ -136,6 +203,7 @@ export function HeroSection({ onBookDemo }: HeroSectionProps) {
             <React.Fragment key={pillar}>
               <a
                 href="#service"
+                onClick={onExploreServices}
                 className="hover:text-[#C4E86D] transition-colors whitespace-nowrap"
               >
                 {pillar}
@@ -175,7 +243,7 @@ export function HeroSection({ onBookDemo }: HeroSectionProps) {
               Great brands should feel unforgettable.
             </p>
             <p className="text-sm leading-relaxed text-white/80 max-w-md">
-              Creative Agency, Event Management &amp; Production Studio based in
+              Creative Agency, Event Marketing &amp; Production Studio based in
               Visakhapatnam &amp; serving IND &amp; USA.
             </p>
             <div className="pt-1 flex flex-wrap items-center justify-center sm:justify-start gap-3">
@@ -228,7 +296,7 @@ export function HeroSection({ onBookDemo }: HeroSectionProps) {
             </div>
           ))}
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 }

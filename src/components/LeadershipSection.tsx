@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { FOUNDERS } from "@/data/portfolio";
-import { Reveal, StaggerGrid, StaggerItem } from "./MotionPrimitives";
+import { Reveal, Reveal3D } from "./MotionPrimitives";
 
 const FAQS = [
   {
@@ -27,7 +27,7 @@ export function LeadershipSection() {
   return (
     <section
       id="about"
-      className="py-16 sm:py-24 px-4 sm:px-6 border-b border-white/10 bg-[#070A07]"
+      className="py-16 sm:py-24 px-4 sm:px-6 border-b border-white/10 bg-[#070A07] overflow-hidden"
     >
       <div className="mx-auto max-w-6xl">
         <Reveal>
@@ -43,15 +43,19 @@ export function LeadershipSection() {
           </div>
         </Reveal>
 
-        <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {FOUNDERS.map((founder) => {
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {FOUNDERS.map((founder, idx) => {
             const initials = founder.name
               .split(" ")
               .map((n) => n[0])
               .join("");
 
             return (
-              <StaggerItem key={founder.name}>
+              <Reveal3D
+                key={founder.name}
+                direction={idx % 2 === 0 ? "left" : "right"}
+                delay={idx * 0.1}
+              >
                 <div className="group h-full flex flex-col sm:flex-row overflow-hidden rounded-3xl border border-white/12 bg-[#0B100C] transition-all duration-300 hover:border-[#C4E86D]/45 hover:shadow-[0_20px_40px_-20px_rgba(196,232,109,0.18)]">
                   {/* Compact Portrait Focusing on Face + Upper Torso */}
                   <div className="relative h-64 sm:h-auto sm:w-48 md:w-52 shrink-0 overflow-hidden bg-[#050705]">
@@ -98,10 +102,10 @@ export function LeadershipSection() {
                     </div>
                   </div>
                 </div>
-              </StaggerItem>
+              </Reveal3D>
             );
           })}
-        </StaggerGrid>
+        </div>
 
         {/* Compact FAQ Block */}
         <div id="faq" className="mt-16 pt-12 border-t border-white/10">

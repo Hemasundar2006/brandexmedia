@@ -26,6 +26,7 @@ export interface CaseStudy {
   description: string;
   category: "CREATORS" | "PRODUCTION" | "BRANDING";
   image: string;
+  video?: string;
   hasInstagram?: boolean;
 }
 
@@ -39,15 +40,15 @@ export interface Founder {
 
 export const SERVICE_PILLARS = [
   "Digital Marketing",
-  "Event Management",
+  "Event Marketing",
   "Production Studio",
 ];
 
 export const HERO_METRICS: HeroMetric[] = [
   { value: "3", suffix: "+", label: "Years Experience" },
   { value: "50", suffix: "+", label: "Campaigns Delivered" },
-  { value: "10", suffix: "M+", label: "Organic Reach" },
-  { value: "1.6", suffix: "M+", label: "Creator Milestone" },
+  { value: "50", suffix: "M+", label: "Organic Reach" },
+  { value: "2.0", suffix: "M+", label: "Creator Milestone" },
 ];
 
 export const CORE_PILLARS: CorePillar[] = [
@@ -62,10 +63,10 @@ export const CORE_PILLARS: CorePillar[] = [
   {
     index: "02",
     tag: "Live & Launches",
-    title: "Event Management",
+    title: "Event Marketing",
     description:
       "End-to-end brand launches, creator summits, stage production, and live event coverage.",
-    serviceId: "Event Management",
+    serviceId: "Event Marketing",
   },
   {
     index: "03",
@@ -83,19 +84,19 @@ export const MORE_CAPABILITIES: CapabilityItem[] = [
   { index: "06", title: "Branding & Identity", tag: "Brand Systems" },
   { index: "07", title: "Influencer Marketing", tag: "Creator Ops" },
   { index: "08", title: "Web Development", tag: "Next.js & SEO" },
-  { index: "09", title: "Creator Campaigns", tag: "1.6M+ Reach" },
+  { index: "09", title: "Creator Campaigns", tag: "2.0M+ Reach" },
   {
     index: "10",
     title: "Music Video Production",
     tag: "Cinema Studio",
   },
-  { index: "11", title: "Reels & Short-Form Video", tag: "10M+ Views" },
+  { index: "11", title: "Reels & Short-Form Video", tag: "50M+ Views" },
   { index: "12", title: "Performance Ads (Meta & Google)", tag: "Paid Media" },
 ];
 
 export const INQUIRY_SERVICES = [
   "Digital Marketing",
-  "Event Management",
+  "Event Marketing",
   "Production Studio",
   "Content Creation",
   "Social Media Marketing",
@@ -118,24 +119,25 @@ export const TIME_SLOTS = [
 export const CASE_STUDIES: CaseStudy[] = [
   {
     id: "creator-milestone",
-    badge: "1.6M+ Milestone",
+    badge: "2.0M+ Milestone",
     client: "BrandEx Media · Creator Growth",
-    title: "1.6M+ Creator Milestone",
+    title: "2.0M+ Creator Milestone",
     description:
       "Mass regional reach and viral celebration milestone commanding millions of active engagements.",
     category: "CREATORS",
-    image: "/images/shoot-1.svg",
+    image: "/images/creator-milestone.jpg",
     hasInstagram: true,
   },
   {
-    id: "cinema-music-video",
-    badge: "Official Studio Release",
-    client: "BrandEx Media · Production Studio",
-    title: "Cinema Music Video Production",
+    id: "influencer-marketing",
+    badge: "Influencer Campaign",
+    client: "BrandEx Media · Creator Ops",
+    title: "Influencer Marketing",
     description:
-      "Official studio-grade cinema music video featuring full-scale set lighting, choreography, and color grading.",
-    category: "PRODUCTION",
+      "High-impact creator collaborations and viral reel production engineered to drive authentic reach and conversions.",
+    category: "CREATORS",
     image: "/images/work-2.svg",
+    video: "/videos/influencer-marketing.mp4",
     hasInstagram: true,
   },
   {
@@ -147,6 +149,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "High-octane commercial cinematography, sound design, and narrative brand storytelling.",
     category: "PRODUCTION",
     image: "/images/shoot-3.svg",
+    video: "/videos/commercial-showreel.mp4",
   },
   {
     id: "editorial-product-showcase",
@@ -156,7 +159,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     description:
       "Macro studio cinematography and precision directional lighting highlighting tactile physical luxury.",
     category: "PRODUCTION",
-    image: "/images/shoot-2.svg",
+    image: "/images/editorial-product-showcase.webp",
   },
   {
     id: "premium-poster-visuals",
@@ -167,6 +170,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "High-contrast graphic architecture designed to command immediate attention and category authority.",
     category: "BRANDING",
     image: "/images/work-1.svg",
+    video: "/videos/premium-poster-visuals.mp4",
   },
   {
     id: "nextjs-digital-experience",
@@ -177,6 +181,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Sub-second load times, fluid micro-interactions, and conversion-optimized visual architecture.",
     category: "BRANDING",
     image: "/images/work-3.svg",
+    video: "/videos/nextjs-digital-experience.mp4",
   },
 ];
 
@@ -201,6 +206,66 @@ export interface ClientBrand {
   logo: string;
   surface: "dark" | "light";
 }
+
+export interface PricingPlan {
+  id: string;
+  tier: string;
+  name: string;
+  price: string;
+  cadence: string;
+  description: string;
+  features: string[];
+  highlighted?: boolean;
+}
+
+export const PRICING_PLANS: PricingPlan[] = [
+  {
+    id: "growth-sprint",
+    tier: "01 / Starter",
+    name: "Growth & Reels Sprint",
+    price: "₹25,000",
+    cadence: "/ month",
+    description:
+      "Ideal for emerging D2C brands launching consistent short-form content and Meta ad testing.",
+    features: [
+      "12 High-Retention Reels / Shorts",
+      "Meta & Google Ads Management",
+      "Monthly Creative Strategy Deck",
+      "Bi-weekly Performance Reporting",
+    ],
+  },
+  {
+    id: "studio-scale",
+    tier: "02 / Most Popular",
+    name: "Studio & Performance Scale",
+    price: "₹55,000",
+    cadence: "/ month",
+    highlighted: true,
+    description:
+      "Full-stack production studio shoots paired with multi-channel paid acquisition for IND & USA.",
+    features: [
+      "Full Studio & Model Shoot Day",
+      "24 Reels + Commercial Ad Cutdowns",
+      "Full-Funnel Paid Social & Creator Ops",
+      "Dedicated Creative Director",
+    ],
+  },
+  {
+    id: "enterprise-launch",
+    tier: "03 / Custom",
+    name: "Brand, Event & Web Flagship",
+    price: "₹1,25,000+",
+    cadence: "/ project",
+    description:
+      "End-to-end brand identity, live launch events, cinema production, and 3D Next.js web builds.",
+    features: [
+      "Complete Brand System & Lookbook",
+      "Live Event & Launch Production",
+      "Custom 3D Next.js Website",
+      "Cross-Market IND & USA Rollout",
+    ],
+  },
+];
 
 export const CLIENT_BRANDS: ClientBrand[] = [
   { name: "The Juice Salon", logo: "/images/brands/the-juice-salon.jpg", surface: "dark" },

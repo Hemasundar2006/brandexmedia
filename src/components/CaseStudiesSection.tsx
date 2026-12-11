@@ -2,9 +2,9 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, ExternalLink, X } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Play, X } from "lucide-react";
 import { CASE_STUDIES, type CaseStudy } from "@/data/portfolio";
-import { Reveal, StaggerGrid, StaggerItem } from "./MotionPrimitives";
+import { Reveal3D } from "./MotionPrimitives";
 
 const FILTERS: Array<"ALL" | "CREATORS" | "PRODUCTION" | "BRANDING"> = [
   "ALL",
@@ -27,10 +27,10 @@ export function CaseStudiesSection() {
   return (
     <section
       id="works"
-      className="py-16 sm:py-24 px-4 sm:px-6 border-b border-white/10 bg-[#070A07]"
+      className="py-16 sm:py-24 px-4 sm:px-6 border-b border-white/10 bg-[#070A07] overflow-hidden"
     >
       <div className="mx-auto max-w-6xl">
-        <Reveal>
+        <Reveal3D direction="up">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#C4E86D]">
@@ -62,63 +62,141 @@ export function CaseStudiesSection() {
               })}
             </div>
           </div>
-        </Reveal>
+        </Reveal3D>
 
-        <StaggerGrid
+        <div
           key={filter}
           className="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
-          {visibleStudies.map((study) => (
-            <StaggerItem key={study.id}>
+          {visibleStudies.map((study, idx) => (
+            <Reveal3D
+              key={study.id}
+              direction={idx % 2 === 0 ? "left" : "right"}
+              delay={(idx % 3) * 0.08}
+            >
               <article
                 onClick={() => setActiveStudy(study)}
                 className="group cursor-pointer h-full flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#0B100C] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#C4E86D]/45 hover:shadow-[0_20px_40px_-20px_rgba(196,232,109,0.2)]"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#050705]">
-                  <Image
-                    src={study.image}
-                    alt={study.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                  <div className="absolute top-3.5 left-3.5">
+                {/* MOBILE VIEW ONLY: Full Media + Compact Translucent Black Overlay */}
+                <div className="md:hidden relative h-[380px] w-full bg-black flex items-center justify-center">
+                  {study.video ? (
+                    <video
+                      src={study.video}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="auto"
+                      className="h-full w-full object-contain"
+                    />
+                  ) : (
+                    <Image
+                      src={study.image}
+                      alt={study.title}
+                      fill
+                      sizes="100vw"
+                      className="object-contain object-center"
+                    />
+                  )}
+
+                  <div className="absolute top-3 left-3 right-3 z-10 flex items-center justify-between pointer-events-none">
                     <span className="rounded-full bg-[#C4E86D] px-3 py-1 text-[11px] font-bold text-[#050705]">
                       {study.badge}
                     </span>
-                  </div>
-                </div>
-
-                <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between">
-                  <div>
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-white/55">
-                      {study.client}
-                    </p>
-                    <h3 className="mt-2 text-xl font-bold tracking-tight text-white group-hover:text-[#C4E86D] transition-colors">
-                      {study.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-white/70">
-                      {study.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-[0.12em] text-[#C4E86D]">
-                      <span>Case Study</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </span>
-                    {study.hasInstagram && (
-                      <span className="inline-flex items-center gap-1 text-xs text-white/55">
-                        <ExternalLink className="h-3.5 w-3.5" />
-                        <span>Instagram</span>
+                    {study.video && (
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-black/75 border border-white/20 text-[#C4E86D] backdrop-blur-md">
+                        <Play className="h-3.5 w-3.5 fill-current ml-0.5" />
                       </span>
                     )}
                   </div>
+
+                  <div className="absolute bottom-3 left-3 right-3 z-10 rounded-2xl border border-white/12 bg-black/70 backdrop-blur-md p-3.5">
+                    <div className="flex items-end justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="font-mono text-[10px] uppercase tracking-wider text-white/60 truncate">
+                          {study.client}
+                        </p>
+                        <h3 className="mt-0.5 text-base font-bold tracking-tight text-white">
+                          {study.title}
+                        </h3>
+                        <p className="mt-0.5 text-[11px] leading-snug text-white/75 line-clamp-2">
+                          {study.description}
+                        </p>
+                      </div>
+                      <span className="shrink-0 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#C4E86D]">
+                        <span>View</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* DESKTOP VIEW */}
+                <div className="hidden md:flex md:flex-col md:flex-1">
+                  <div className="relative h-72 w-full overflow-hidden bg-black flex items-center justify-center">
+                    {study.video ? (
+                      <video
+                        src={study.video}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="auto"
+                        className="h-full w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      />
+                    ) : (
+                      <Image
+                        src={study.image}
+                        alt={study.title}
+                        fill
+                        sizes="(max-width: 1024px) 50vw, 33vw"
+                        className="object-contain object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      />
+                    )}
+                    <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between">
+                      <span className="rounded-full bg-[#C4E86D] px-3 py-1 text-[11px] font-bold text-[#050705]">
+                        {study.badge}
+                      </span>
+                      {study.video && (
+                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-black/75 border border-white/20 text-[#C4E86D] backdrop-blur-md transition-transform duration-300 group-hover:scale-110">
+                          <Play className="h-3.5 w-3.5 fill-current ml-0.5" />
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="p-6 flex flex-col flex-1 justify-between">
+                    <div>
+                      <p className="font-mono text-[11px] uppercase tracking-wider text-white/55">
+                        {study.client}
+                      </p>
+                      <h3 className="mt-2 text-xl font-bold tracking-tight text-white group-hover:text-[#C4E86D] transition-colors">
+                        {study.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-white/70">
+                        {study.description}
+                      </p>
+                    </div>
+
+                    <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+                      <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-[0.12em] text-[#C4E86D]">
+                        <span>Case Study</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </span>
+                      {study.hasInstagram && (
+                        <span className="inline-flex items-center gap-1 text-xs text-white/55">
+                          <ExternalLink className="h-3.5 w-3.5" />
+                          <span>Instagram</span>
+                        </span>
+                      )}
+                    </div>
+                  </div>
                 </div>
               </article>
-            </StaggerItem>
+            </Reveal3D>
           ))}
-        </StaggerGrid>
+        </div>
       </div>
 
       {/* Case Study Modal */}
@@ -142,13 +220,24 @@ export function CaseStudiesSection() {
             >
               <X className="h-4 w-4" />
             </button>
-            <div className="relative aspect-[16/10] w-full bg-[#050705]">
-              <Image
-                src={activeStudy.image}
-                alt={activeStudy.title}
-                fill
-                className="object-cover"
-              />
+            <div className="relative w-full max-h-[65vh] overflow-hidden bg-black flex items-center justify-center">
+              {activeStudy.video ? (
+                <video
+                  src={activeStudy.video}
+                  autoPlay
+                  loop
+                  playsInline
+                  className="w-full max-h-[65vh] object-contain bg-black"
+                />
+              ) : (
+                <Image
+                  src={activeStudy.image}
+                  alt={activeStudy.title}
+                  width={900}
+                  height={1125}
+                  className="w-full h-auto max-h-[60vh] object-contain"
+                />
+              )}
             </div>
             <div className="p-6 sm:p-7">
               <span className="inline-block rounded-full bg-[#C4E86D] px-3 py-1 text-xs font-bold text-[#050705]">

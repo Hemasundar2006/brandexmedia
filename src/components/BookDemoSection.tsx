@@ -12,7 +12,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { INQUIRY_SERVICES, TIME_SLOTS } from "@/data/portfolio";
-import { Reveal } from "./MotionPrimitives";
+import { Reveal3D } from "./MotionPrimitives";
 
 interface BookDemoSectionProps {
   selectedServices: string[];
@@ -57,12 +57,12 @@ export function BookDemoSection({
   return (
     <section
       id="connect"
-      className="py-16 sm:py-24 px-4 sm:px-6 border-b border-white/10 bg-[#050705]"
+      className="py-16 sm:py-24 px-4 sm:px-6 border-b border-white/10 bg-[#050705] overflow-hidden"
     >
       <div className="mx-auto max-w-6xl">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
           {/* Left Info Column */}
-          <Reveal className="flex flex-col justify-between">
+          <Reveal3D direction="left" className="flex flex-col justify-between">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#C4E86D]">
                 Book a Demo
@@ -124,10 +124,10 @@ export function BookDemoSection({
                 </div>
               </div>
             </div>
-          </Reveal>
+          </Reveal3D>
 
           {/* Right Interactive Booking & Lead Form */}
-          <Reveal delay={0.12} className="flex">
+          <Reveal3D direction="right" delay={0.12} className="flex">
             <div className="w-full rounded-3xl border border-white/12 bg-[#0B100C] p-5 sm:p-6 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)] flex flex-col justify-center">
               {submitted ? (
                 <div className="py-8 text-center">
@@ -326,7 +326,7 @@ export function BookDemoSection({
                 </form>
               )}
             </div>
-          </Reveal>
+          </Reveal3D>
         </div>
       </div>
     </section>
