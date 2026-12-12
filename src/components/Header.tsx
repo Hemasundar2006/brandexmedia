@@ -42,12 +42,12 @@ export function Header({ onBookDemo, onServicesClick }: HeaderProps) {
             className="shrink-0 flex items-center group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C4E86D] rounded-lg"
           >
             <Image
-              src="/images/brandex-logo-v3.png"
+              src="/images/brandex-gold-logo.png"
               alt="Brandex Media"
-              width={118}
-              height={36}
+              width={136}
+              height={58}
               priority
-              className="h-6 sm:h-7 w-auto object-contain transition-opacity duration-200 group-hover:opacity-90"
+              className="h-9 sm:h-10 w-auto object-contain transition-opacity duration-200 group-hover:opacity-90"
             />
           </a>
 

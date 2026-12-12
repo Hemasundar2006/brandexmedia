@@ -47,20 +47,20 @@ export function OpeningSplash() {
             className="pointer-events-none absolute h-72 w-72 sm:h-96 sm:w-96 rounded-full bg-[#0F5132] blur-[110px]"
           />
 
-          {/* Clean Logo Entrance */}
+          {/* Clean Gold Logo Entrance */}
           <motion.div
             initial={{ opacity: 0, scale: 0.88, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: EASE }}
+            transition={{ duration: 0.65, ease: EASE }}
             className="relative z-10"
           >
             <Image
-              src="/images/brandex-logo-v3.png"
+              src="/images/brandex-gold-logo.png"
               alt="Brandex Media"
-              width={320}
-              height={96}
+              width={360}
+              height={152}
               priority
-              className="h-14 sm:h-20 w-auto object-contain"
+              className="h-24 sm:h-32 w-auto object-contain"
             />
           </motion.div>
         </motion.div>

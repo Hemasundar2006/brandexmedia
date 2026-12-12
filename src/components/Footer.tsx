@@ -41,11 +41,11 @@ export function Footer({ onBookDemo }: FooterProps) {
           <div className="md:col-span-5 space-y-4">
             <div className="inline-flex items-center">
               <Image
-                src="/images/brandex-logo-v3.png"
+                src="/images/brandex-gold-logo.png"
                 alt="Brandex Media"
-                width={136}
-                height={42}
-                className="h-9 w-auto object-contain"
+                width={160}
+                height={68}
+                className="h-12 w-auto object-contain"
               />
             </div>
             <p className="text-sm text-white/70 leading-relaxed max-w-sm">
